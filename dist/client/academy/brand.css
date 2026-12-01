@@ -1,0 +1,19 @@
+.academy-brand-symbol {
+  display: block;
+  flex: none;
+  width: clamp(30px, 4vw, 38px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.SitePreloader_logo__uE1j6 {
+  aspect-ratio: 1;
+}
+
+.SitePreloader_logoLayer__s4HxI:has(> svg) {
+  background: url("/academy/brand/symbol.svg?v=academy-identity-1") center / contain no-repeat;
+}
+
+.SitePreloader_logoLayer__s4HxI > svg {
+  visibility: hidden;
+}

@@ -1,0 +1,104 @@
+/* Original showreel proportions, measured from the same chapter image in the spread. */
+.class-theater-seat { display: block; width: 100%; pointer-events: none; }
+.class-theater-veil {
+  position: fixed;
+  z-index: 1400;
+  inset: 0;
+  background: rgb(8 12 16 / .45);
+  opacity: 1;
+  transition: opacity .42s cubic-bezier(.22,1,.36,1);
+}
+@starting-style { .class-theater-veil { opacity: 0; } }
+.class-theater-legend {
+  position: absolute;
+  inset: max(env(safe-area-inset-top), 2.6vh) auto auto 4vw;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .4em 1em;
+  padding-right: 4vw;
+  color: #fff;
+  font-family: "Metro Sans", Arial, sans-serif;
+  text-shadow: 0 2px 10px #0008;
+}
+.class-theater-legend span { font-size: .79rem; color: #eee; }
+.class-theater-legend strong { font-size: clamp(.9rem,1.07vw,1.16rem); font-weight: 500; }
+[data-theater-muted] { pointer-events: none !important; }
+[data-theater-cut] { opacity: 0 !important; }
+.class-theater-legend, .academy-film-stage[data-theater-active] .class-theater-back {
+  transition: opacity .24s ease, translate .4s cubic-bezier(.22,1,.36,1);
+}
+.academy-course-dialog:is([data-class-theater="opening"], [data-class-theater="returning"]) :is(.class-theater-legend, .class-theater-back) {
+  opacity: 0;
+  translate: 0 4px;
+}
+.academy-course-dialog:is([data-class-theater="opening"], [data-class-theater="returning"]) .academy-film-stage .academy-film-controls {
+  opacity: 0;
+  translate: 0 6px;
+}
+.academy-course-dialog[data-class-theater="open"] .class-theater-legend { transition-delay: .04s; }
+/* Retain the lesson scrollbar gutter as the player leaves and re-enters its grid column. */
+.academy-course-dialog[data-view="lesson"] .academy-lesson-panel { scrollbar-gutter: stable; }
+.academy-course-dialog[data-class-theater] .academy-lesson-panel { background: transparent; }
+.class-theater-veil, .academy-film-stage[data-theater-active] { touch-action: pinch-zoom; overscroll-behavior: contain; }
+.academy-course-dialog[data-class-theater] .academy-reading-sheet,
+.academy-course-dialog[data-class-theater] .academy-class-content { background: transparent; }
+.academy-course-dialog[data-class-theater] .academy-reading-sheet::before,
+.academy-course-dialog[data-class-theater] .academy-lesson-panel::before { opacity: 0; }
+.academy-course-dialog[data-class-theater] .academy-film-stage[data-theater-active] {
+  --theater-width: min(88vw, 138.6667svh, 1840px);
+  position: fixed;
+  z-index: 1402;
+  inset: 0;
+  inline-size: var(--theater-width);
+  block-size: calc(var(--theater-width) * 9 / 16);
+  width: var(--theater-width);
+  height: calc(var(--theater-width) * 9 / 16);
+  max-inline-size: none;
+  max-block-size: none;
+  max-height: none;
+  min-height: 0;
+  margin: auto;
+  padding: 0;
+  transform-origin: left top;
+  isolation: isolate;
+  background: #090b0c;
+  color: white;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+  box-shadow: 0 20px 85px rgb(0 0 0 / .38);
+}
+.academy-film-stage[data-theater-active]::backdrop { background: transparent; }
+.class-theater-fallback { position: fixed; inset: 0; z-index: 1401; pointer-events: none; }
+.class-theater-fallback .academy-film-stage { pointer-events: auto; }
+.academy-film-stage .class-theater-back {
+  position: absolute;
+  z-index: 16;
+  inset: max(10px,1.05vw) max(10px,1.05vw) auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / .23);
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(28 28 28 / .62);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.class-theater-back svg { width: 18px; height: 18px; }
+.class-theater-back:hover { background: rgb(28 28 28 / .85); }
+.academy-course-dialog[data-class-theater="returning"] .class-theater-veil { opacity: 0; animation: none; transition: opacity .38s ease; }
+.academy-film-stage:fullscreen .class-theater-back { display: none; }
+.academy-course-dialog[data-class-theater] .academy-film-stage[data-theater-active]:fullscreen {
+  width: 100%; height: 100%; inline-size: 100%; block-size: 100%; border-radius: 0;
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .academy-course-dialog[data-class-theater] .academy-film-stage[data-theater-active] { --theater-width: 96vw; }
+  .class-theater-legend { flex-direction: column; gap: 4px; top: max(env(safe-area-inset-top), 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .class-theater-veil, .class-theater-legend, .academy-film-stage[data-theater-active] .class-theater-back { transition: none; }
+}

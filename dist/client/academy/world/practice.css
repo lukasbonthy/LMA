@@ -1,0 +1,230 @@
+#academy-lesson-activity[hidden] {
+  display: none;
+}
+
+#academy-lesson-activity {
+  --practice-frost: rgb(226 235 243 / .20);
+  --practice-frost-hover: rgb(226 235 243 / .26);
+  --practice-frost-edge: rgb(238 246 255 / .31);
+  --practice-frost-selected: color-mix(in srgb, var(--reader-accent, #eee) 28%, transparent);
+  --practice-frost-selected-edge: color-mix(in srgb, var(--reader-accent, #eee) 67%, transparent);
+  margin-top: clamp(14px, 3vw, 22px);
+}
+
+#academy-lesson-activity .practice-module {
+  padding: clamp(13px, 2vw, 20px);
+  border: 1px solid var(--reader-line, #e1e6ed22);
+  border-radius: 9px;
+  background: rgb(205 223 235 / .035);
+}
+
+#academy-lesson-activity h4 {
+  margin: 0 0 5px;
+  color: var(--reader-text, #eceef0);
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+#academy-lesson-activity .practice-intro,
+#academy-lesson-activity .practice-detail,
+#academy-lesson-activity .practice-feedback {
+  margin: 0;
+  color: var(--reader-muted, #b8b9bd);
+  font-size: .89rem;
+  line-height: 1.5;
+}
+
+#academy-lesson-activity .practice-questions {
+  min-inline-size: 0;
+  border: 0;
+  margin: 15px 0 0;
+  padding: 0;
+}
+
+#academy-lesson-activity legend,
+#academy-lesson-activity .practice-range-header,
+#academy-lesson-activity .practice-select > span {
+  color: var(--reader-text, #eceef0);
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+#academy-lesson-activity legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+#academy-lesson-activity :is(.practice-choice, select) {
+  border: 0;
+  background: var(--practice-frost);
+  box-shadow: inset 0 0 0 .5px var(--practice-frost-edge);
+}
+
+#academy-lesson-activity .practice-choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 4px;
+  font-size: .88rem;
+  line-height: 1.35;
+  color: var(--reader-text, #eceef0);
+  cursor: pointer;
+}
+
+#academy-lesson-activity :is(.practice-choice, select):hover,
+#academy-lesson-activity .practice-choice:has(input:focus-visible),
+#academy-lesson-activity select:focus-visible {
+  background: var(--practice-frost-hover);
+}
+
+#academy-lesson-activity .practice-choice:has(input:checked) {
+  background: var(--practice-frost-selected);
+  box-shadow: inset 0 0 0 .5px var(--practice-frost-selected-edge);
+}
+
+#academy-lesson-activity :is(input, select) {
+  accent-color: var(--reader-accent, #eee);
+}
+
+#academy-lesson-activity :is(input, select):focus-visible {
+  outline: 1px solid var(--reader-accent, #eee);
+  outline-offset: 3px;
+}
+
+#academy-lesson-activity .practice-choice input {
+  flex: 0 0 16px;
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+}
+
+#academy-lesson-activity .practice-feedback:not(:empty) {
+  margin-top: 8px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--reader-accent, #eee);
+}
+
+#academy-lesson-activity .practice-range {
+  display: grid;
+  gap: 3px;
+  margin-top: 13px;
+}
+
+#academy-lesson-activity .practice-range-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#academy-lesson-activity .practice-range-header span:last-child {
+  color: var(--reader-accent, #eee);
+  font-variant-numeric: tabular-nums;
+}
+
+#academy-lesson-activity input[type="range"] {
+  display: block;
+  cursor: pointer;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+}
+
+#academy-lesson-activity .practice-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#academy-lesson-activity .practice-select {
+  display: grid;
+  gap: 5px;
+}
+
+#academy-lesson-activity select {
+  width: 100%;
+  min-height: 40px;
+  padding-inline: 7px;
+  border-radius: 5px;
+  color: var(--reader-text, #eceef0);
+  font: inherit;
+  font-size: .87rem;
+}
+
+#academy-lesson-activity select option {
+  background: #1e232a;
+  color: var(--reader-text, #eceef0);
+}
+
+#academy-lesson-activity .practice-result,
+#academy-lesson-activity .practice-totals {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--reader-line, #e1e6ed22);
+  font-size: .89rem;
+  line-height: 1.45;
+  color: var(--reader-text, #eceef0);
+}
+
+#academy-lesson-activity .practice-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+#academy-lesson-activity :is(.practice-result strong, .practice-totals strong) {
+  color: var(--reader-accent, #eee);
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+#academy-lesson-activity :is(.practice-result, .practice-totals dd) :is(strong, span, small) {
+  display: block;
+}
+
+#academy-lesson-activity :is(.practice-result span, small, .practice-totals dt) {
+  color: var(--reader-muted, #b8b9bd);
+}
+
+#academy-lesson-activity dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #academy-lesson-activity {
+    --practice-frost: #2c3138;
+    --practice-frost-hover: #363c44;
+    --practice-frost-selected: color-mix(in srgb, var(--reader-accent, #eee) 24%, #22272d);
+  }
+}
+
+@media (forced-colors: active) {
+  #academy-lesson-activity {
+    --practice-frost: Canvas;
+    --practice-frost-hover: Canvas;
+    --practice-frost-selected: Canvas;
+  }
+
+  #academy-lesson-activity :is(.practice-choice, select) {
+    border: 1px solid ButtonText;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  #academy-lesson-activity .practice-choice:has(input:checked) {
+    border-color: Highlight;
+    box-shadow: none;
+  }
+
+  #academy-lesson-activity :is(input, select):focus-visible {
+    outline-color: Highlight;
+  }
+}

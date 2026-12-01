@@ -1,0 +1,110 @@
+/* SwiflyTV's live backdrop lens. Paint the surface behind its lettering. */
+:root {
+  --academy-optic-edge: inset 0 0 0 .5px rgb(255 255 255 / .17), 0 4px 16px rgb(0 0 0 / .1), 0 8px 24px rgb(0 0 0 / .08);
+  --academy-optic-hover: inset 0 0 0 1px rgb(255 255 255 / .23), 0 4px 16px rgb(0 0 0 / .1), 0 8px 24px rgb(0 0 0 / .08);
+  --academy-frost: blur(10px) saturate(1.3);
+}
+
+[data-academy-glass] {
+  --academy-pane: rgb(8 11 16 / .24);
+  --academy-pane-ink: #f5f6f8;
+  background-color: var(--academy-pane);
+  color: var(--academy-pane-ink);
+  box-shadow: var(--academy-optic-edge);
+  text-shadow: 0 1px 3px rgb(0 0 0 / .7), 0 1px 8px rgb(0 0 0 / .3);
+  -webkit-backdrop-filter: var(--academy-optic-filter, var(--academy-frost));
+  backdrop-filter: var(--academy-optic-filter, var(--academy-frost));
+  transition: box-shadow .2s ease-out, background-color .2s ease-out, color .2s ease-out;
+}
+[data-academy-glass="primary"] {
+  --academy-pane: rgb(255 255 255 / .94);
+  --academy-pane-ink: #101115;
+  text-shadow: none;
+}
+[data-academy-glass="rail"] {
+  --academy-pane: rgb(35 39 45 / .28);
+  border-radius: 19px;
+}
+[data-academy-glass="tag"] { --academy-pane: rgb(8 11 16 / .36); }
+[data-academy-glass="primary"][data-complete="true"] {
+  --academy-pane: rgb(91 151 122 / .23);
+  --academy-pane-ink: #d8f6e7;
+  box-shadow: inset 0 0 0 .75px rgb(178 236 202 / .34);
+}
+@media (hover: hover) {
+  :is(button, a)[data-academy-glass]:hover:not(:disabled, [aria-disabled="true"]),
+  :is(.academy-portal, #academy-sculpture-hit):hover [data-academy-glass="tag"] {
+    --academy-pane: rgb(28 32 39 / .4);
+    box-shadow: var(--academy-optic-hover);
+  }
+  button[data-academy-glass="primary"]:hover:not(:disabled, [aria-disabled="true"]) { --academy-pane: #fff; }
+  .academy-portal:hover [data-academy-glass] { color: var(--academy-category); }
+}
+:is(button, a)[data-academy-glass]:focus-visible,
+:is(.academy-portal, #academy-sculpture-hit):focus-visible [data-academy-glass="tag"] {
+  box-shadow: var(--academy-optic-hover);
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+button[data-academy-glass="primary"]:focus-visible { outline-color: var(--reader-accent, #fff); }
+:is(button, a)[data-academy-glass]:active:not(:disabled, [aria-disabled="true"]) {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28), inset 0 1px 3px rgb(0 0 0 / .18);
+}
+#academy-course-dialog .academy-lesson-button:focus-visible { outline-offset: -3px; }
+
+/* The waveform changes width as its sound fades. Native frost follows its
+   animated silhouette without rebuilding a lens at each intermediate width. */
+html .snd-pill .snd-power {
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 100px;
+  background: rgb(8 11 16 / .24);
+  box-shadow: var(--academy-optic-edge);
+  -webkit-backdrop-filter: var(--academy-frost);
+  backdrop-filter: var(--academy-frost);
+}
+html .snd-pill .snd-power:is(:hover, :focus-visible) { box-shadow: var(--academy-optic-hover); }
+
+/* The original gallery animates its own pill pseudo-elements, including their
+   scale and visibility. Put the lens on that same plane. */
+:is(#academy-course-library [data-glass-surface], [class*="CasesGallery_moreSurface"], [class*="CopyEmailButton_surface"])::before {
+  background: rgb(10 13 17 / .24);
+  box-shadow: var(--academy-optic-edge);
+  -webkit-backdrop-filter: var(--academy-optic-filter, var(--academy-frost));
+  backdrop-filter: var(--academy-optic-filter, var(--academy-frost));
+}
+:is(#academy-course-library [data-glass-surface], [class*="CasesGallery_moreSurface"], [class*="CopyEmailButton_surface"])[data-hover="true"]::before {
+  box-shadow: var(--academy-optic-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-academy-glass], .academy-lesson-button { transition: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html .snd-pill .snd-power,
+  [data-academy-glass]:not([data-academy-glass="primary"]),
+  :is(#academy-course-library [data-glass-surface], [class*="CasesGallery_moreSurface"], [class*="CopyEmailButton_surface"])::before {
+    background: #1c222a;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html .snd-pill .snd-power, [data-academy-glass],
+  :is(#academy-course-library [data-glass-surface], [class*="CasesGallery_moreSurface"], [class*="CopyEmailButton_surface"])::before {
+    background: #1c222a;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-academy-glass="primary"] { background: #f5f5f6; }
+  [data-academy-glass="primary"][data-complete="true"] { background: #293d38; }
+}
+@media (forced-colors: active) {
+  html .snd-pill .snd-power, [data-academy-glass], .academy-lesson-button[aria-current="step"],
+  :is(#academy-course-library [data-glass-surface], [class*="CasesGallery_moreSurface"], [class*="CopyEmailButton_surface"])::before {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+    text-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .academy-lesson-button[aria-current="step"] { border-color: Highlight; }
+}

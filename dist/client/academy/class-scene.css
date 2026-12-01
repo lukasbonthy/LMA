@@ -1,0 +1,76 @@
+/* Light the reader with the same landscape, terrain spill and sky used on the home canvas. */
+@media screen {
+  .academy-course-dialog {
+    --class-scene-ink: #111820;
+    --class-scene-mist: #c6d3df;
+    --class-scene-shade: 12 19 27;
+  }
+  .academy-course-dialog[data-track="wealth"] {
+    --class-scene-ink: #191b1c;
+    --class-scene-mist: #d5c7b2;
+    --class-scene-shade: 21 25 27;
+    --reader-accent: #ead4b0;
+  }
+  .academy-course-dialog[data-track="god"] {
+    --class-scene-ink: #121923;
+    --class-scene-mist: #c9d4e1;
+    --class-scene-shade: 16 24 33;
+    --reader-accent: #dbe5ea;
+  }
+  .academy-course-dialog[data-track="mindset"] {
+    --class-scene-ink: #121e20;
+    --class-scene-mist: #bfcec7;
+    --class-scene-shade: 15 26 29;
+    --reader-accent: #d0e1d5;
+  }
+  .academy-course-dialog[data-view="lesson"] {
+    background: var(--class-scene-ink);
+  }
+  .academy-course-dialog[data-view="lesson"] .academy-world-scene {
+    opacity: 1;
+    background: var(--class-scene-ink);
+    pointer-events: none;
+    interactivity: inert;
+  }
+  .academy-course-dialog[data-view="lesson"] #academy-course-cover {
+    transform: none;
+    object-position: center 54%;
+  }
+  .academy-course-dialog[data-view="lesson"] .academy-world-scrim {
+    background:
+      linear-gradient(180deg, rgb(var(--class-scene-shade) / .46), transparent 21%, transparent 75%, rgb(var(--class-scene-shade) / .31)),
+      linear-gradient(90deg, rgb(var(--class-scene-shade) / .46), rgb(var(--class-scene-shade) / .54) 23%, rgb(var(--class-scene-shade) / .13) 46%, rgb(var(--class-scene-shade) / .12));
+  }
+  .academy-course-dialog[data-view="lesson"] .academy-world-scrim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--class-scene-ink);
+    opacity: var(--class-scene-dusk, 0);
+    pointer-events: none;
+  }
+  .academy-course-dialog[data-view="lesson"] :is(.academy-reading-sheet, .academy-lesson-panel) {
+    background: transparent;
+  }
+}
+
+/* A broad wash protects the stacked title on narrow stages. */
+@media screen and (max-width: 860px) {
+  .academy-course-dialog[data-view="lesson"] .academy-world-scrim {
+    background:
+      linear-gradient(180deg, rgb(var(--class-scene-shade) / .55), rgb(var(--class-scene-shade) / .35) 37%, rgb(var(--class-scene-shade) / .19) 64%, rgb(var(--class-scene-shade) / .3)),
+      linear-gradient(100deg, rgb(var(--class-scene-shade) / .35), transparent 75%);
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .academy-course-dialog[data-view="lesson"] .academy-world-scrim::after {
+    opacity: .33;
+  }
+}
+
+@media screen and (prefers-contrast: more) {
+  .academy-course-dialog[data-view="lesson"] .academy-world-scrim {
+    background: rgb(var(--class-scene-shade) / .84);
+  }
+}

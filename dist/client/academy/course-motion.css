@@ -1,0 +1,9 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-classroom-motion] [data-class-motion-reveal="pending"]:not(:focus-within) {
+    opacity: .82;
+  }
+
+  [data-classroom-motion] [data-class-motion-reveal="visible"]:not(:focus-within) {
+    transition: opacity 440ms cubic-bezier(.2,.7,.25,1);
+  }
+}
